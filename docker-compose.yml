@@ -1,0 +1,9 @@
+services:
+  poc-insider:
+    build:
+      context: .
+    image: poc-insider:latest
+    container_name: poc-insider
+    ports:
+      - "8080:80"
+    restart: unless-stopped

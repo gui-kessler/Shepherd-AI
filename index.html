@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Insider Guard - Demo MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">IG</span>
+          <div>
+            <strong>Insider Guard</strong>
+            <span>Behavior Risk Console</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item is-active" type="button" data-view="dashboard" title="Dashboard">
+            <span aria-hidden="true">▦</span>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" type="button" data-view="connectors" title="Conectores">
+            <span aria-hidden="true">⌁</span>
+            <span>Conectores</span>
+          </button>
+          <button class="nav-item" type="button" data-view="interest" title="Interesse">
+            <span aria-hidden="true">✉</span>
+            <span>Interesse</span>
+          </button>
+        </nav>
+
+        <div class="role-switcher" aria-label="Perfil atual">
+          <span>Perfil</span>
+          <div class="segmented-control">
+            <button class="is-selected" type="button" data-role="analyst">Analista</button>
+            <button type="button" data-role="investigator">Investigador</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">MVP de validação</p>
+            <h1>Investigação de desvios internos com identidade protegida</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="status-pill"><span aria-hidden="true"></span> On-premise demo</span>
+            <button class="icon-button" type="button" id="resetDemo" title="Reiniciar demo" aria-label="Reiniciar demo">↻</button>
+          </div>
+        </header>
+
+        <section class="view is-visible" id="dashboard" aria-labelledby="dashboardTitle">
+          <div class="section-heading">
+            <div>
+              <h2 id="dashboardTitle">Dashboard de alertas</h2>
+              <p>Alertas priorizados por score explicável, usando logs existentes.</p>
+            </div>
+            <button class="primary-button" type="button" data-open-alert="INC-001">Abrir alerta crítico</button>
+          </div>
+
+          <div class="metric-grid" aria-label="Indicadores">
+            <article class="metric-card critical">
+              <span>Alertas críticos</span>
+              <strong>3</strong>
+            </article>
+            <article class="metric-card high">
+              <span>Alertas altos</span>
+              <strong>7</strong>
+            </article>
+            <article class="metric-card">
+              <span>Atores com desvios</span>
+              <strong>12</strong>
+            </article>
+            <article class="metric-card">
+              <span>Fontes conectadas</span>
+              <strong>5</strong>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel alert-table-panel" aria-label="Lista de alertas">
+              <div class="panel-header">
+                <h3>Fila de investigação</h3>
+                <span>Atualizado há 4 min</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Ator</th>
+                      <th>Score</th>
+                      <th>Severidade</th>
+                      <th>Desvio principal</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alertRows"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="panel signal-panel" aria-label="Sinais correlacionados">
+              <div class="panel-header">
+                <h3>Sinais fortes</h3>
+                <span>Top drivers</span>
+              </div>
+              <div class="signal-list">
+                <div>
+                  <strong>Volume incomum</strong>
+                  <span>187 arquivos baixados, 4.2x acima da média.</span>
+                </div>
+                <div>
+                  <strong>Horário fora do padrão</strong>
+                  <span>Login às 02:13 em janela incomum para o ator.</span>
+                </div>
+                <div>
+                  <strong>Recurso sensível</strong>
+                  <span>Acesso a bucket financeiro confidencial.</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="alertDetail" aria-labelledby="alertTitle">
+          <button class="ghost-button back-button" type="button" data-view="dashboard">← Voltar ao dashboard</button>
+
+          <div class="alert-hero">
+            <div>
+              <p class="eyebrow">Alerta <span id="detailId">INC-001</span></p>
+              <h2 id="alertTitle">Download anormal fora do horário usual</h2>
+              <p>Ator anonimizado <strong>A-4921</strong> · Área Financeiro · Perfil Analista Financeiro</p>
+            </div>
+            <div class="score-block">
+              <span>Score</span>
+              <strong>92</strong>
+              <em>Crítico</em>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Comportamento usual</h3>
+              </div>
+              <ul class="check-list">
+                <li>Horário comum entre 08:00 e 18:30.</li>
+                <li>Localidade recorrente: São Paulo.</li>
+                <li>Fontes usuais: SSO, Jira e ERP.</li>
+                <li>Volume médio de 22 arquivos por dia.</li>
+                <li>Recursos comuns: relatórios financeiros internos.</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Desvio detectado</h3>
+              </div>
+              <ul class="warning-list">
+                <li>Login às 02:13.</li>
+                <li>Acesso ao bucket financeiro confidencial.</li>
+                <li>Download de 187 arquivos.</li>
+                <li>Consulta a tickets restritos no Jira.</li>
+                <li>Uso de dispositivo não recorrente.</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Explicação do score</h3>
+              </div>
+              <div class="score-list">
+                <div><span>Login fora do horário usual</span><strong>+20</strong></div>
+                <div><span>Recurso sensível incomum</span><strong>+25</strong></div>
+                <div><span>Volume 4.2x acima da média</span><strong>+30</strong></div>
+                <div><span>Dispositivo não recorrente</span><strong>+10</strong></div>
+                <div><span>Correlação entre múltiplas fontes</span><strong>+7</strong></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Linha do tempo</h3>
+              </div>
+              <ol class="timeline">
+                <li><span>02:11</span> Falha de MFA no SSO.</li>
+                <li><span>02:13</span> Login bem-sucedido no AWS Console.</li>
+                <li><span>02:17</span> Acesso a bucket financeiro confidencial.</li>
+                <li><span>02:24</span> Download de 187 objetos.</li>
+                <li><span>02:31</span> Consulta a tickets restritos no Jira.</li>
+              </ol>
+            </section>
+          </div>
+
+          <section class="identity-band" aria-label="Gestão de identidade">
+            <div>
+              <p class="eyebrow">Privacidade por padrão</p>
+              <h3 id="identityTitle">Identidade protegida</h3>
+              <p id="identityMessage">Você não possui permissão para visualizar dados pessoais deste ator. A investigação inicial pode ser feita com comportamento, score e eventos correlacionados.</p>
+            </div>
+            <form class="reveal-form" id="revealForm">
+              <label for="revealReason">Justificativa obrigatória</label>
+              <textarea id="revealReason" rows="3" placeholder="Ex.: Possível exfiltração de dados financeiros."></textarea>
+              <button class="primary-button" type="submit">Revelar identidade</button>
+            </form>
+            <div class="identity-result" id="identityResult" hidden>
+              <strong>João Silva</strong>
+              <span>joao.silva@empresa.com</span>
+              <span>Financeiro · Gestor: Ana Martins</span>
+              <small>Revelação registrada na trilha de auditoria.</small>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="connectors" aria-labelledby="connectorsTitle">
+          <div class="section-heading">
+            <div>
+              <h2 id="connectorsTitle">Fontes conectadas</h2>
+              <p>Demo de conectores para logs já existentes no ambiente do cliente.</p>
+            </div>
+            <button class="primary-button" type="button" id="importLogs">Importar logs de exemplo</button>
+          </div>
+          <div class="connector-grid" id="connectorGrid"></div>
+        </section>
+
+        <section class="view" id="interest" aria-labelledby="interestTitle">
+          <div class="section-heading">
+            <div>
+              <h2 id="interestTitle">Validação comercial</h2>
+              <p>Registro simulado de empresas interessadas em piloto.</p>
+            </div>
+          </div>
+          <form class="interest-form panel" id="interestForm">
+            <label>
+              Empresa
+              <input type="text" name="company" placeholder="Empresa S.A." required />
+            </label>
+            <label>
+              Contato
+              <input type="email" name="email" placeholder="ciso@empresa.com" required />
+            </label>
+            <label>
+              Principal dor
+              <select name="pain">
+                <option>Tempo alto para investigar alertas internos</option>
+                <option>Falta de correlação entre logs</option>
+                <option>Risco de exposição indevida de colaboradores</option>
+                <option>Dificuldade de priorizar incidentes</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Registrar interesse</button>
+            <p class="form-message" id="interestMessage" role="status"></p>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
